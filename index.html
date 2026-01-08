@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SA CV Builder</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:0; }
+    .container { max-width:900px; margin:30px auto; background:#fff; padding:20px; border-radius:8px; }
+    h1 { text-align:center; color:#222; }
+    input, textarea, button { width:100%; padding:10px; margin:8px 0; }
+    button { background:#007bff; color:#fff; border:none; cursor:pointer; font-size:16px; }
+    button:hover { background:#0056b3; }
+    .cv-preview { border:1px solid #ddd; padding:20px; margin-top:20px; }
+    .download { background:#28a745; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SA CV Builder</h1>
+    <p style="text-align:center">Build a professional CV in minutes</p>
+
+    <h3>Personal Details</h3>
+    <input id="name" placeholder="Full Name" />
+    <input id="phone" placeholder="Phone Number" />
+    <input id="email" placeholder="Email Address" />
+    <input id="location" placeholder="Location (City, Province)" />
+
+    <h3>Profile</h3>
+    <textarea id="profile" placeholder="Short professional summary"></textarea>
+
+    <h3>Experience</h3>
+    <textarea id="experience" placeholder="Job title, company, duties"></textarea>
+
+    <h3>Education</h3>
+    <textarea id="education" placeholder="School, qualification, year"></textarea>
+
+    <h3>Skills</h3>
+    <textarea id="skills" placeholder="List skills separated by commas"></textarea>
+
+    <button onclick="generateCV()">Generate CV</button>
+    <button class="download" onclick="downloadPDF()">Download CV (PDF)</button>
+
+    <div class="cv-preview" id="cv"></div>
+  </div>
+
+  <script>
+    function generateCV() {
+      const cv = document.getElementById('cv');
+      cv.innerHTML = `
+        <h2>${name.value}</h2>
+        <p><strong>Phone:</strong> ${phone.value}</p>
+        <p><strong>Email:</strong> ${email.value}</p>
+        <p><strong>Location:</strong> ${location.value}</p>
+        <hr />
+        <h3>Profile</h3>
+        <p>${profile.value}</p>
+        <h3>Experience</h3>
+        <p>${experience.value}</p>
+        <h3>Education</h3>
+        <p>${education.value}</p>
+        <h3>Skills</h3>
+        <p>${skills.value}</p>
+      `;
+    }
+
+    function downloadPDF() {
+      const element = document.getElementById('cv');
+      if (!element.innerHTML.trim()) {
+        alert('Please generate your CV first');
+        return;
+      }
+      html2pdf().from(element).save('My_CV.pdf');
+    }
+  </script>
+</body>
+</html>
