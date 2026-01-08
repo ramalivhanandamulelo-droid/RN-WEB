@@ -3,65 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SA CV Builder</title>
+  <title>Rands CV Builder | Professional CVs</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
-    body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:0; }
-    .container { max-width:900px; margin:30px auto; background:#fff; padding:20px; border-radius:8px; }
-    h1 { text-align:center; color:#222; }
-    input, textarea, button { width:100%; padding:10px; margin:8px 0; }
-    button { background:#007bff; color:#fff; border:none; cursor:pointer; font-size:16px; }
-    button:hover { background:#0056b3; }
-    .cv-preview { border:1px solid #ddd; padding:20px; margin-top:20px; }
-    .download { background:#28a745; margin-top:10px; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #0f2027;
+    }
+    .price {
+      background: #28a745;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    h3 {
+      margin-top: 0;
+      color: #2c5364;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    textarea { resize: vertical; }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+    }
+    button {
+      flex: 1;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .generate {
+      background: #007bff;
+      color: #fff;
+    }
+    .download {
+      background: #28a745;
+      color: #fff;
+    }
+    .cv-preview {
+      margin-top: 40px;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+    }
+    .cv-preview h2 {
+      margin-bottom: 5px;
+      color: #0f2027;
+    }
+    .cv-header {
+      border-bottom: 2px solid #2c5364;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+    }
+    .cv-section {
+      margin-bottom: 20px;
+    }
+    .cv-section h4 {
+      margin-bottom: 6px;
+      color: #2c5364;
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #555;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>SA CV Builder</h1>
-    <p style="text-align:center">Build a professional CV in minutes</p>
+    <header>
+      <h1>Rands CV Builder</h1>
+      <div class="price">Only R30 per CV</div>
+    </header>
 
-    <h3>Personal Details</h3>
-    <input id="name" placeholder="Full Name" />
-    <input id="phone" placeholder="Phone Number" />
-    <input id="email" placeholder="Email Address" />
-    <input id="location" placeholder="Location (City, Province)" />
+    <p style="font-size:17px; max-width:800px;">
+      Create a strong, professional CV that gets you noticed by employers. 
+      Built for real people, real jobs, and real results.
+    </p>
 
-    <h3>Profile</h3>
-    <textarea id="profile" placeholder="Short professional summary"></textarea>
+    <div class="grid">
+      <div>
+        <h3>Personal Details</h3>
+        <input id="name" placeholder="Full Name" />
+        <input id="phone" placeholder="Phone Number" />
+        <input id="email" placeholder="Email Address" />
+        <input id="location" placeholder="City / Province" />
 
-    <h3>Experience</h3>
-    <textarea id="experience" placeholder="Job title, company, duties"></textarea>
+        <h3>Professional Profile</h3>
+        <textarea id="profile" placeholder="Example: Hard-working general worker with 3 years experience in retail and warehouse environments..."></textarea>
 
-    <h3>Education</h3>
-    <textarea id="education" placeholder="School, qualification, year"></textarea>
+        <h3>Work Experience</h3>
+        <textarea id="experience" placeholder="Job title, company name, years worked, main duties"></textarea>
+      </div>
 
-    <h3>Skills</h3>
-    <textarea id="skills" placeholder="List skills separated by commas"></textarea>
+      <div>
+        <h3>Education</h3>
+        <textarea id="education" placeholder="School / College, qualification, year"></textarea>
 
-    <button onclick="generateCV()">Generate CV</button>
-    <button class="download" onclick="downloadPDF()">Download CV (PDF)</button>
+        <h3>Skills</h3>
+        <textarea id="skills" placeholder="Communication, Team work, Customer service, Time management"></textarea>
+
+        <h3>Availability</h3>
+        <select id="availability">
+          <option>Immediately</option>
+          <option>1 Week Notice</option>
+          <option>2 Weeks Notice</option>
+          <option>1 Month Notice</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="generate" onclick="generateCV()">Generate My CV</button>
+      <button class="download" onclick="downloadPDF()">Download PDF</button>
+    </div>
 
     <div class="cv-preview" id="cv"></div>
+
+    <footer>
+      © 2026 Rands CV Builder • Get Job Ready Today
+    </footer>
   </div>
 
   <script>
     function generateCV() {
       const cv = document.getElementById('cv');
       cv.innerHTML = `
-        <h2>${name.value}</h2>
-        <p><strong>Phone:</strong> ${phone.value}</p>
-        <p><strong>Email:</strong> ${email.value}</p>
-        <p><strong>Location:</strong> ${location.value}</p>
-        <hr />
-        <h3>Profile</h3>
-        <p>${profile.value}</p>
-        <h3>Experience</h3>
-        <p>${experience.value}</p>
-        <h3>Education</h3>
-        <p>${education.value}</p>
-        <h3>Skills</h3>
-        <p>${skills.value}</p>
+        <div class="cv-header">
+          <h2>${name.value}</h2>
+          <p>${phone.value} | ${email.value} | ${location.value}</p>
+        </div>
+
+        <div class="cv-section">
+          <h4>Professional Profile</h4>
+          <p>${profile.value}</p>
+        </div>
+
+        <div class="cv-section">
+          <h4>Work Experience</h4>
+          <p>${experience.value}</p>
+        </div>
+
+        <div class="cv-section">
+          <h4>Education</h4>
+          <p>${education.value}</p>
+        </div>
+
+        <div class="cv-section">
+          <h4>Skills</h4>
+          <p>${skills.value}</p>
+        </div>
+
+        <div class="cv-section">
+          <h4>Availability</h4>
+          <p>${availability.value}</p>
+        </div>
       `;
     }
 
@@ -71,8 +208,9 @@
         alert('Please generate your CV first');
         return;
       }
-      html2pdf().from(element).save('My_CV.pdf');
+      html2pdf().from(element).save('Professional_CV.pdf');
     }
   </script>
 </body>
 </html>
+
